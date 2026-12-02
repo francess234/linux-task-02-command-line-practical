@@ -1,0 +1,1 @@
+# Screenshots\nSave your actual Kali Linux terminal screenshots here. Follow `../evidence/EVIDENCE_CHECKLIST.md`.\n

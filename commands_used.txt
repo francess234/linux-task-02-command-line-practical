@@ -1,0 +1,35 @@
+# Linux Task 02 — replace/update with the exact commands you actually ran.
+# Never include your password.
+sudo useradd -m -s /bin/bash student01
+sudo passwd student01
+sudo usermod -aG sudo student01
+id student01
+su - student01
+whoami
+cd ~
+mkdir -p project/docs project/scripts project/bin
+cd ~/project/docs
+echo "This is the initial report by student01." > report.txt
+ls -la
+echo "Top Secret" > .secret.txt
+ls -la
+nano report.txt
+cp report.txt ../scripts/
+mv .secret.txt ../bin/classified.txt
+cd ~/project/scripts
+cat > install.sh <<'EOF'
+#!/bin/bash
+echo "Installing project dependencies..."
+EOF
+chmod a+x ~/project/scripts/install.sh
+chmod o-r ~/project/bin/classified.txt
+touch ~/project/docs/admin_notes.txt
+chmod 600 ~/project/docs/admin_notes.txt
+rm ~/project/docs/admin_notes.txt
+mkdir -p ~/project/backup
+cp -a ~/project/docs/. ~/project/backup/
+cp -a ~/project/scripts/. ~/project/backup/
+cd ~
+tree project
+history
+history > ~/commands_used.txt

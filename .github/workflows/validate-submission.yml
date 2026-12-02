@@ -1,0 +1,9 @@
+name: Validate Linux Task 02 submission
+on: [push, pull_request]
+jobs:
+  structure-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files and folders
+        run: bash scripts/verify_submission.sh
